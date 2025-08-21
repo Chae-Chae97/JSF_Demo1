@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <title>会員登録</title>
+</h:head>
+<h:body>
+    <h1>会員登録</h1>
+    <h:form id = "userForm">
+    	<h2>User List</h2>
+    	<h:panelGrid columns="3" style="margin-bottom:10px">
+    		<p:inputText value="#{userController.searchUsername}" placeholder="Enter username to search"/>
+    		<p:commandButton value="Search" action="#{userController.search}" update=":userForm:userTable"/>
+    		<p:commandButton value="Show All" action="#{userController.clearSearch}" update=":userForm:userTable"/>
+    	</h:panelGrid>
+    	<p:dataTable id="userTable" var="user" value="#{userController.users}" rows="10"
+    	paginator="true" editable="true">
+    	
+    	    <p:ajax event="rowEdit" listener="#{userController.onRowEdit}" update=":userForm:userTable" />
+    	
+    		<p:column headerText="ID">
+    			<h:outputText value="#{user.id}" />
+    		</p:column>
+    		<p:column headerText="Username">
+    			<p:cellEditor>
+    				<f:facet name="output"><h:outputText value="#{user.username}" /></f:facet>
+    				<f:facet name="input"><p:inputText value="#{user.username}" style="width:100%"/></f:facet>
+    			</p:cellEditor>
+    		</p:column>
+    		<p:column headerText="Email">
+    			<p:cellEditor>
+    				<f:facet name="output"><h:outputText value="#{user.email}" /></f:facet>
+    				<f:facet name="input"><p:inputText value="#{user.email}" style="width:100%"/></f:facet>
+    			</p:cellEditor>
+    		</p:column>
+    		<p:column headerText="Created At">
+    			<h:outputText value="#{user.createdAt}" />
+    		</p:column>
+    		<p:column headerText="Updated At">
+    			<h:outputText value="#{user.updatedAt}" />
+    		</p:column>
+    		<p:column style="width:6rem">
+                <p:rowEditor />
+            </p:column>
+    		<p:column style="width:7rem">
+				<p:commandButton value="Delete" icon="pi pi-trash"
+				action="#{userController.deleteUser(user.id)}"
+				update="@form" process="@this" confirm="Are you sure
+				you want to delete #{user.username}?"/>
+				</p:column>
+			</p:dataTable>
+		</h:form>
+    <h:form id="registForm">
+        <p:panelGrid columns="2">
+            <h:outputLabel for="username" value="ユーザー名:"/>
+            <p:inputText id="username" value="#{userController.username}" required="true" label="ユーザー名"/>
+
+            <h:outputLabel for="password" value="パスワード:"/>
+            <p:password id="password" value="#{userController.password}" required="true" label="パスワード"/>
+
+            <h:outputLabel for="email" value="メールアドレス:"/>
+            <p:inputText id="email" value="#{userController.email}" required="true" label="メールアドレス"/>
+        </p:panelGrid>
+
+        <p:commandButton value="登録" action="#{userController.register}" update=":userForm:userTable :registForm" />
+        
+        <h:messages globalOnly="true" style="color:red;" />
+    </h:form>
+</h:body>
+</html>
