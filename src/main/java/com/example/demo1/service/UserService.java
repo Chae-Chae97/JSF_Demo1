@@ -80,4 +80,7 @@ public class UserService {
 		// 該当メソッドには戻り値がないので(void)、return文は必要ない。
 	}
 
+	public long countUsers() {
+		return userRepository.count();
+	}
 }
