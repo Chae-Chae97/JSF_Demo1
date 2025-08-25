@@ -30,6 +30,7 @@ public class UserController {
 	private String email;
 	private List<User> users;
 	private String searchUsername;
+	private long userCount;
 	// これらのフィールドはindex.xhtmlの入力フィールド(p:inputText、p:password)とバインディングされます。
 
 	@Autowired
@@ -44,6 +45,7 @@ public class UserController {
 		userService.saveUser(user);
 
 		this.users = userService.findAllUser(); // 리스트를 새로고침
+		this.userCount = userService.countUsers(); // Update user count
 		this.username = null;
 		this.password = null;
 		this.email = null;
@@ -54,6 +56,7 @@ public class UserController {
 	@PostConstruct
 	public void init() {
 		this.users = userService.findAllUser();
+		this.userCount = userService.countUsers(); // Initialize user count
 	}
 
 	public List<User> getUsers() {
@@ -73,6 +76,7 @@ public class UserController {
 		User user = event.getObject();
 		userService.updateUser(user.getId(), user);
 		this.users = userService.findAllUser();// 리스트를 새로고침
+		this.userCount = userService.countUsers(); // Update user count
 		FacesContext.getCurrentInstance().addMessage(null, new FacesMessage("User Edited", "ID" + user.getId()));
 
 	}
@@ -88,6 +92,7 @@ public class UserController {
 	public void deleteUser(int id) {
 		userService.deleteUser(id);
 		this.users = userService.findAllUser();
+		this.userCount = userService.countUsers(); // Update user count
 	}
 
 	// Getter & Setter
@@ -123,5 +128,9 @@ public class UserController {
 
 	public void setSearchUsername(String searchUsername) {
 		this.searchUsername = searchUsername;
+	}
+
+	public long getUserCount() {
+		return userCount;
 	}
 }
